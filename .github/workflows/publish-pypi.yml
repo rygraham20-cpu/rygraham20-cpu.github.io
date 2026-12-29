@@ -1,0 +1,45 @@
+name: Publish reviewed 0.1.0 distributions to PyPI
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Select a registered pending publisher
+        type: choice
+        required: true
+        options:
+          - shardwitness
+          - wheelgauge
+permissions: {}
+jobs:
+  publish:
+    if: github.repository == 'rygraham20-cpu/rygraham20-cpu.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - name: Retrieve and verify previously tested artifacts
+        env:
+          PROJECT: ${{ inputs.project }}
+        run: |
+          set -eu
+          case "$PROJECT" in
+            shardwitness)
+              wheel=92dcb170362ac6a5d37b773286ebb2a14c58652f2de83fa5d5225b06d2031295
+              source=d3831b03d81e7a090027b256bded53523d3e71e680887a7dea6487b16ee018f7
+              ;;
+            wheelgauge)
+              wheel=d92b004248ce9f10dcacc87719d4bf81b40a8107f8f4fa64b303c71b8c6d81d6
+              source=5e9a4e95ad150e174bc20be4ef8021af38d479f01701d7276b9a06b908d7519a
+              ;;
+            *) exit 2 ;;
+          esac
+          mkdir dist
+          cd dist
+          base="https://github.com/rygraham20-cpu/rygraham20-cpu.github.io/releases/download/$PROJECT-v0.1.0"
+          for f in "$PROJECT-0.1.0-py3-none-any.whl" "$PROJECT-0.1.0.tar.gz"; do
+            curl --proto '=https' --proto-redir '=https' -fsSL "$base/$f" -o "$f"
+          done
+          printf '%s  %s\n' "$wheel" "$PROJECT-0.1.0-py3-none-any.whl" "$source" "$PROJECT-0.1.0.tar.gz" | sha256sum -c -
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

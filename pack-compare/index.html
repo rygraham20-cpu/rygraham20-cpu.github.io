@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare two supplier quotes after pack rounding, minimum orders and free shipping thresholds. No uploads or account required.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; img-src data:">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<title>Pack Compare · Riley Graham</title>
+<script defer src="cost.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><a href="../">← Riley Graham</a><a href="#method">How it works</a></header>
+<main>
+<p class="label">Procurement / Quote comparison</p>
+<h1>Pack Compare</h1>
+<p class="lede">Which supplier costs less for the quantity you need? Compare whole packs, minimum orders and shipping in US dollars. Your entries stay in this tab.</p>
+<noscript>Enable JavaScript to calculate costs. The example uses 95 units.</noscript>
+<div class="layout">
+<form id="inputs" autocomplete="off">
+<fieldset><legend>Units needed</legend>
+<input id="need" aria-label="Units needed" inputmode="numeric" value="95" maxlength="6" required>
+</fieldset>
+<fieldset><legend>Supplier quotes</legend>
+<div class="grid">
+<span></span><strong>A</strong><strong>B</strong>
+<span>Units per pack</span>
+<input aria-label="A units per pack" id="sizeA" inputmode="numeric" value="12" maxlength="6">
+<input aria-label="B units per pack" id="sizeB" inputmode="numeric" value="20" maxlength="6">
+<span>Price per pack ($)</span>
+<input aria-label="A price per pack" id="priceA" inputmode="decimal" value="21.00" maxlength="10">
+<input aria-label="B price per pack" id="priceB" inputmode="decimal" value="36.00" maxlength="10">
+<span>Minimum packs</span>
+<input aria-label="A minimum packs" id="minimumA" inputmode="numeric" value="1" maxlength="6">
+<input aria-label="B minimum packs" id="minimumB" inputmode="numeric" value="4" maxlength="6">
+<span>Flat freight ($)</span>
+<input aria-label="A flat freight" id="freightA" inputmode="decimal" value="18" maxlength="10">
+<input aria-label="B flat freight" id="freightB" inputmode="decimal" value="12" maxlength="10">
+<span>Free freight at ($)</span>
+<input aria-label="A free freight threshold" id="thresholdA" inputmode="decimal" value="" placeholder="None" maxlength="10">
+<input aria-label="B free freight threshold" id="thresholdB" inputmode="decimal" value="175" placeholder="None" maxlength="10">
+</div>
+<p class="note">Leave the last row blank for flat freight at every order size. Use a decimal point and omit currency symbols.</p>
+<button type="reset">Restore example</button>
+</fieldset>
+</form>
+<section aria-label="Results">
+<div id="message" role="status" aria-live="polite"></div>
+<div id="details">
+<table><caption>Lowest delivered cost</caption>
+<thead><tr><th scope="col">Breakdown</th><th scope="col">A</th><th scope="col">B</th></tr></thead>
+<tbody id="body"></tbody></table>
+<p class="note" id="freight"></p>
+<h2>What if demand changes?</h2>
+<p class="note" id="window"></p>
+<ol id="ranges"></ol>
+</div>
+</section>
+</div>
+<section id="method">
+<h2>How it works</h2>
+<p>For each quote, round demand up to whole packs and apply the minimum. Add flat freight unless the goods subtotal reaches the free shipping threshold. If extra packs could cost less than freight, also check the first qualifying pack count. The lower delivered total wins. A tie within one quote favors fewer packs.</p>
+<p>In the example, A costs $1.75 per unit and B costs $1.80. For 95 units, B ships five packs free for $180. A ships eight packs for $168 plus $18 freight. B costs $6 less but leaves four more units.</p>
+<p>This compares cash outlay for a single item and shipment. It assumes unlimited supply and storage. It excludes tax, lead time, discounts, holding cost and resale value. Check storage capacity before ordering extra stock.</p>
+</section>
+</main>
+<footer><span>Riley Graham · AI-assisted development</span><a href="https://github.com/rygraham20-cpu/rygraham20-cpu.github.io/tree/main/pack-compare">Code and guide</a></footer>
+</body></html>

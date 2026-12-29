@@ -37,7 +37,7 @@ jobs:
           esac
           mkdir dist
           cd dist
-          base="https://github.com/rygraham20-cpu/rygraham20-cpu.github.io/releases/download/$PROJECT-v0.1.0"
+          base="https://github.com/rygraham20-cpu/$PROJECT/releases/download/$PROJECT-v0.1.0"
           for f in "$PROJECT-0.1.0-py3-none-any.whl" "$PROJECT-0.1.0.tar.gz"; do
             curl --proto '=https' --proto-redir '=https' -fsSL "$base/$f" -o "$f"
           done

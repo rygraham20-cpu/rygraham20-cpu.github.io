@@ -1,0 +1,7 @@
+# Riley Graham · Portfolio
+
+A static GitHub Pages site for students, analysts and potential collaborators. It demonstrates how a duplicate supplier can change reported spend. Open `index.html` in a modern browser or run `python -m http.server 8039 --bind 127.0.0.1` from this folder and visit http://127.0.0.1:8039/ for a local preview. No install, configuration, build, tracking scripts or external assets are required.
+
+The HTML contains the sample table, responsive CSS and a small JavaScript simulation. It demonstrates one case and cannot process files. Use the slider with the arrow keys. With one entry expect four rows and $290. With four entries expect ten rows and $890. Reset should return to six rows and $490. Check the disclosure table, keyboard focus and narrow screens when suggesting changes.
+
+For deployment use GitHub Pages from the root of main on the public account site repository. Add links to verified releases when available. Propose changes with screenshots and results of the above checks. Keep data synthetic. AI-assisted development. [MIT](LICENSE).

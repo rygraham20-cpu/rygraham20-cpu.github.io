@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Riley Graham, MIS student at the University of Montana. Explore a hands-on data quality case study in procurement analytics.">
+<link rel="icon" href="data:,">
+<title>Riley Graham · Information systems</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132f32;--paper:#f8f6ef;--pine:#12665a;--rule:#bbc8bd;--lime:#dafc83}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main,header,footer{width:min(1120px,88%);margin:auto}
+header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header,footer{padding:1.4rem 0;font-size:15px}
+header{border-bottom:1px solid var(--rule)}
+a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
+a:hover{color:var(--pine);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #c65421;outline-offset:5px}
+.logo{display:inline-grid;place-items:center;width:42px;height:42px;background:var(--ink);color:var(--lime);font-weight:700;letter-spacing:-.06em;border-radius:50%}
+.eyebrow,.mono,output{font:600 .8rem/1.5 ui-monospace,monospace;letter-spacing:.05em}
+.eyebrow{text-transform:uppercase;color:var(--pine);letter-spacing:.12em}
+.hero,article{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
+.hero{padding:clamp(3rem,7vw,6rem) 0}
+h1,h2{font-family:Georgia,serif;line-height:1.02;font-weight:400;letter-spacing:-.055em;margin:1rem 0}
+h1{font-size:clamp(3.5rem,7.7vw,6.5rem)}
+h2{font-size:clamp(2.7rem,5vw,4.5rem)}
+.intro{font-size:clamp(1.16rem,2.1vw,1.55rem);line-height:1.46;max-width:33em}
+article{padding:3rem 0 4rem;border-block:1px solid var(--rule)}
+p{max-width:54ch}
+.demo{background:var(--ink);color:white;padding:clamp(1.3rem,3.2vw,2.6rem);border-radius:14px}
+.demo .eyebrow,output{color:var(--lime)}
+.demo h3{font-weight:500;font-size:1.35rem;margin:0 0 1.7rem}
+.demo p{font-size:.93rem;color:#d3e1da;margin-bottom:0}
+.bar{display:block;height:24px;background:#91c6bc;margin:.4rem 0 1.2rem;width:32.58427%}
+#after{background:var(--lime);width:55.05618%}
+input{width:100%;margin:1rem 0;accent-color:var(--lime);cursor:pointer}
+hr{border:none;border-top:1px solid #537270;margin:1.6rem 0}
+output{font-size:1.15rem}
+button{background:transparent;color:inherit;border:1px solid #91c6bc;padding:.45em .95em;border-radius:20px;cursor:pointer}
+button:hover{background:var(--lime);color:var(--ink)}
+details{margin:1.5rem 0}
+summary{cursor:pointer;font-weight:600}
+table{width:100%;font-size:.94rem;border-collapse:collapse;text-align:left}
+th,td{padding:.45rem .2rem;border-bottom:1px solid var(--rule)}
+footer{font-size:.86rem;padding-bottom:3rem}
+@media(max-width:800px){.hero,article{grid-template-columns:1fr;gap:1rem}.intro{margin:0}.hero{padding:2.8rem 0}article{padding:2rem 0}nav{font-size:.87rem}footer{gap:.5rem}}
+</style>
+</head>
+<body>
+<header><span class="logo" aria-label="Riley Graham">RG</span>
+<nav><a href="#work">Project</a><a href="#demo">Try the demo</a><a href="https://github.com/rygraham20-cpu">GitHub</a></nav></header>
+<main>
+<section class="hero">
+<div><span class="eyebrow">University of Montana</span><h1>Riley Graham</h1>
+<span>Management Information Systems student</span></div>
+<p class="intro">I’m interested in how data moves from a purchase order to a business decision, and what can go wrong along the way. I explore those questions through software, analytics and automation.</p>
+</section>
+<article id="work">
+<div>
+<span class="eyebrow">01 &nbsp; / &nbsp; Procurement analytics</span>
+<h2>JoinBudget</h2>
+<p class="mono">Python &nbsp; · &nbsp; CSV &nbsp; · &nbsp; Command line</p>
+<p>Four orders cost $290. A report says $490. Where did the extra $200 come from?</p>
+<p>Supplier A appears twice in a directory. Matching orders to both entries counts each of A’s purchases twice. JoinBudget predicts the row count and the effect on totals before an analyst merges two files.</p>
+<details><summary>Inspect the four sample orders</summary>
+<table><thead><tr><th>Order</th><th>Supplier</th><th>Amount</th></tr></thead>
+<tbody><tr><td>001</td><td>A</td><td>$120</td></tr><tr><td>002</td><td>A</td><td>$80</td></tr><tr><td>003</td><td>B</td><td>$50</td></tr><tr><td>004</td><td>C</td><td>$40</td></tr></tbody></table>
+<p>B matches once. C has no match, but a left join still keeps its order. An inner join would drop it.</p></details>
+<p>Before publishing the report, check whether the directory needs a more specific identifier, such as supplier and region.</p>
+</div>
+<section class="demo" id="demo" aria-labelledby="heading">
+<div class="row"><h3 id="heading">The cost of a duplicate</h3><span class="eyebrow">Left join</span></div>
+<div class="row">Original orders <strong>$290</strong></div>
+<span class="bar"></span>
+<div class="row">Reported spend <strong id="spend">$490</strong></div>
+<span class="bar" id="after"></span>
+<hr>
+<div class="row"><label for="copies">Directory entries for A</label><output id="entries" for="copies">2</output></div>
+<input id="copies" type="range" min="1" max="4" value="2" step="1">
+<div class="row"><output id="result" for="copies">6 rows · $200 extra</output><button id="reset" type="button">Reset</button></div>
+<p>Move the slider to see how the total changes. This simulation uses synthetic data and runs in your browser.</p>
+<noscript>Enable JavaScript to adjust the example.</noscript>
+</section>
+</article>
+</main>
+<footer><span>Riley Graham · AI-assisted development and documentation</span><a href="https://github.com/rygraham20-cpu">GitHub profile</a></footer>
+<script>
+const slider = document.getElementById('copies');
+function refresh() {
+  const count = Number(slider.value);
+  const extra = 200 * (count - 1);
+  document.getElementById('entries').value = count;
+  document.getElementById('spend').textContent = '$' + (290 + extra);
+  document.getElementById('after').style.width = (290 + extra) / 890 * 100 + '%';
+  document.getElementById('result').value = (2 * count + 2) + ' rows · $' + extra + ' extra';
+}
+slider.addEventListener('input', refresh);
+document.getElementById('reset').addEventListener('click', () => {
+  slider.value = slider.defaultValue;
+  refresh();
+});
+refresh();
+</script>
+</body>
+</html>

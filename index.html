@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Riley Graham, MIS student at the University of Montana. Explore a hands-on data quality case study in procurement analytics.">
+<meta name="description" content="Riley Graham, MIS student at the University of Montana. Explore open-source tools for CI testing, Python releases and procurement analytics.">
 <link rel="icon" href="data:,">
 <title>Riley Graham · Information systems</title>
 <style>
@@ -21,7 +21,7 @@ a:hover{color:var(--pine);text-decoration-thickness:2px}
 .eyebrow,.mono,output{font:600 .8rem/1.5 ui-monospace,monospace;letter-spacing:.05em}
 .eyebrow{text-transform:uppercase;color:var(--pine);letter-spacing:.12em}
 .hero,article{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
-.hero{padding:clamp(3rem,7vw,6rem) 0}
+.hero{padding:clamp(2rem,4.8vw,4rem) 0}
 h1,h2{font-family:Georgia,serif;line-height:1.02;font-weight:400;letter-spacing:-.055em;margin:1rem 0}
 h1{font-size:clamp(3.5rem,7.7vw,6.5rem)}
 h2{font-size:clamp(2.7rem,5vw,4.5rem)}
@@ -46,16 +46,22 @@ th,td{padding:.45rem .2rem;border-bottom:1px solid var(--rule)}
 footer{font-size:.86rem;padding-bottom:3rem}
 @media(max-width:800px){.hero,article{grid-template-columns:1fr;gap:1rem}.intro{margin:0}.hero{padding:2.8rem 0}article{padding:2rem 0}nav{font-size:.87rem}footer{gap:.5rem}}
 </style>
+<link rel="stylesheet" href="tools.css">
 </head>
 <body>
 <header><span class="logo" aria-label="Riley Graham">RG</span>
-<nav><a href="#work">JoinBudget</a><a href="pack-compare/">Pack Compare</a><a href="https://github.com/rygraham20-cpu">GitHub</a></nav></header>
+<nav><a href="#flagships">Developer tools</a><a href="#work">JoinBudget</a><a href="pack-compare/">Pack Compare</a><a href="https://github.com/rygraham20-cpu">GitHub</a></nav></header>
 <main>
 <section class="hero">
 <div><span class="eyebrow">University of Montana</span><h1>Riley Graham</h1>
 <span>Management Information Systems student</span></div>
-<p class="intro">I’m interested in how data moves from a purchase order to a business decision, and what can go wrong along the way. I explore those questions through software, analytics and automation.</p>
+<p class="intro">I build tools to check the numbers behind a decision, from a passing test count to a purchasing report. Explore the examples below or run the code yourself.</p>
 </section>
+<section id="flagships"><h2 class="eyebrow">Flagship open-source tools</h2><div class="feature-grid"><section class="tool"><div class="row"><span class="eyebrow">Test infrastructure</span><span class="mono">v0.1.0</span></div>
+ <svg viewBox="0 0 230 106" aria-hidden="true"><g fill="none" stroke="#8fd6bf" stroke-width="2"><path d="M20 53H73C95 53 91 22 116 22H208M73 53C95 53 91 84 116 84H208M73 53H208"/></g><g fill="#dafc83"><rect x="14" y="46" width="13" height="13" rx="2"/><rect x="124" y="16" width="13" height="13" rx="2"/><rect x="153" y="16" width="13" height="13" rx="2"/><rect x="182" y="16" width="13" height="13" rx="2"/><rect x="211" y="16" width="13" height="13" rx="2"/><rect x="124" y="47" width="13" height="13" rx="2"/><rect x="153" y="47" width="13" height="13" rx="2"/><rect x="182" y="47" width="13" height="13" rx="2"/><rect x="211" y="47" width="13" height="13" rx="2"/><rect x="124" y="78" width="13" height="13" rx="2"/><rect x="153" y="78" width="13" height="13" rx="2"/><rect x="182" y="78" width="13" height="13" rx="2"/><rect x="211" y="78" width="13" height="13" rx="2"/></g></svg><h2>ShardWitness</h2><p>A repeated test can hide an omission. Plan balanced CI jobs from JUnit timings, then check each test against its assigned worker.</p>
+ <div class="tool-links"><a href="shardwitness/">Demo &amp; installation</a><a href="https://github.com/rygraham20-cpu/rygraham20-cpu.github.io/tree/projects/shardwitness">Source</a><a href="https://github.com/rygraham20-cpu/rygraham20-cpu.github.io/releases/tag/shardwitness-v0.1.0">Release</a></div></section><section class="tool"><div class="row"><span class="eyebrow">Release engineering</span><span class="mono">v0.1.0</span></div>
+ <svg viewBox="0 0 230 106" aria-hidden="true"><path d="M18 81 L113 59 L211 81 L113 103 Z" fill="#e1ecde" stroke="#12665a" stroke-width="2"/><path d="M68 81L113 71 L160 81 L113 91 Z" fill="#12665a"/><path d="M18 54 L113 32 L211 54 L113 76 Z" fill="#e1ecde" stroke="#12665a" stroke-width="2"/><path d="M68 54L113 44 L160 54 L113 64 Z" fill="#12665a"/><path d="M18 27 L113 5 L211 27 L113 49 Z" fill="#e1ecde" stroke="#12665a" stroke-width="2"/><path d="M68 27L113 17 L160 27 L113 37 Z" fill="#12665a"/></svg><h2>WheelGauge</h2><p>Check Python wheels before release. Compare installed modules, data, typing files and command targets across platforms without loading native code.</p>
+ <div class="tool-links"><a href="wheelgauge/">Demo &amp; installation</a><a href="https://github.com/rygraham20-cpu/rygraham20-cpu.github.io/tree/projects/wheelgauge">Source</a><a href="https://github.com/rygraham20-cpu/rygraham20-cpu.github.io/releases/tag/wheelgauge-v0.1.0">Release</a></div></section></div></section>
 <article id="work">
 <div>
 <span class="eyebrow">01 &nbsp; / &nbsp; Procurement analytics</span>

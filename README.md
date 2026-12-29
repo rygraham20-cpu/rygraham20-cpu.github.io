@@ -9,3 +9,7 @@ For deployment use GitHub Pages from the root of main on the public account site
 ## Pack Compare
 
 [Open the supplier quote tool](pack-compare/) for an independent browser calculator that compares minimum orders and shipping thresholds. See the [usage guide and tests](pack-compare/README.md). The calculator runs locally in the browser. Node is only needed for the automated tests.
+
+## Flagship developer tools
+
+The homepage links to [ShardWitness](https://rygraham20-cpu.github.io/shardwitness/) and [WheelGauge](https://rygraham20-cpu.github.io/wheelgauge/). Each page includes a browser illustration, release download, install command, benchmark and links to its own source branch. The simulations use invented examples and do not process uploads. Test each scenario toggle and each navigation link before deploying. For tool changes select the appropriate projects/ branch and follow its CONTRIBUTING.md. Never merge a standalone project tree into the Pages main branch.

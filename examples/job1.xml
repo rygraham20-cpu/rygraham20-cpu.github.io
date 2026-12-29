@@ -1,0 +1,4 @@
+<testsuite name="billing">
+ <testcase classname="billing" name="charge" time="6"/>
+ <testcase classname="billing" name="refund" time="3"/>
+</testsuite>

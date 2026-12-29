@@ -1,0 +1,68 @@
+name: ShardWitness verification
+on:
+  push:
+    branches: [main, projects/shardwitness]
+    tags: ['shardwitness-v*']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ['3.11', '3.12', '3.13', '3.14']
+        include:
+          - os: windows-latest
+            python: '3.12'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Test and install
+        run: |
+          python -m unittest discover -v
+          python -m pip install . pytest
+          python examples/guard.py
+          python examples/pytest_jobs.py
+      - if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        name: Review types, formatting and development dependencies
+        run: |
+          python -m pip install ruff==0.17.8 mypy==2.5.0 pip-audit
+          ruff check shardwitness examples tests
+          ruff format --check shardwitness examples tests
+          mypy --strict shardwitness
+          pip-audit --skip-editable
+  release:
+    needs: verify
+    if: github.ref_type == 'tag' && github.repository_owner == 'rygraham20-cpu'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Build and verify distributions
+        run: |
+          python -m pip install build==1.6.1 setuptools==84.2.1 wheel==0.48.0 twine
+          test "$GITHUB_REF_NAME" = "$(python -c 'import tomllib; p=tomllib.load(open("pyproject.toml","rb"))["project"];print(p["name"]+"-v"+p["version"])')"
+          python tools/build_release.py
+          twine check --strict dist/*.whl dist/*.tar.gz
+          python -m pip install --no-deps dist/*.whl
+          cd "$RUNNER_TEMP"
+          shardwitness --help
+      - name: Publish versioned assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "ShardWitness ${GITHUB_REF_NAME#shardwitness-v}" --notes-file CHANGELOG.md dist/*.whl dist/*.tar.gz dist/SHA256SUMS

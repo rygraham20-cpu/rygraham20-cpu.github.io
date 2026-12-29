@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shardwitness"
+version = "0.1.0"
+description = "Balance CI test shards and reconcile each planned test against JUnit reports"
+requires-python = ">=3.11"
+license = "MIT"
+readme = "README.md"
+dependencies = []
+
+[project.scripts]
+shardwitness = "shardwitness.cli:main"
+
+[tool.setuptools]
+packages = ["shardwitness"]
+
+[tool.setuptools.package-data]
+shardwitness = ["py.typed"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]

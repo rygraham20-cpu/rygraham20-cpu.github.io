@@ -1,0 +1,5 @@
+<testsuite name="others">
+ <testcase classname="search" name="stock" time="5"/>
+ <testcase classname="cart" name="remove" time="2"/>
+ <testcase classname="cart" name="restore" time="2"/>
+</testsuite>

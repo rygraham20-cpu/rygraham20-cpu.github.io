@@ -1,0 +1,7 @@
+<testsuites><testsuite name="checkout">
+ <testcase classname="billing" name="charge" time="6"/>
+ <testcase classname="billing" name="refund" time="3"/>
+ <testcase classname="search" name="stock" time="5"/>
+ <testcase classname="cart" name="remove" time="2"/>
+ <testcase classname="cart" name="restore" time="2"/>
+</testsuite></testsuites>
